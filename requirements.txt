@@ -1,0 +1,8 @@
+PyJWT>=2.8.0
+cryptography>=36.0.0
+PyQt6>=6.5.0
+
+# 可选依赖 - 共模攻击加速 (推荐安装)
+# 安装后 e=65537 从 10-20 分钟降到 30-60 秒
+# pip install gmpy2
+gmpy2>=2.1.0  # 可选，Windows 需要预编译轮子
