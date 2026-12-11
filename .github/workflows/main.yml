@@ -37,4 +37,4 @@ jobs:
 
           # 用源仓库的 master 强制对齐你的 main
           git reset --hard "upstream/$UPSTREAM_BRANCH"
-          git push --force origin "$TARGET_BRANCH"https://github.com/zjeweler/PyJWTInspector.git
+          git push --force origin "$TARGET_BRANCH"
