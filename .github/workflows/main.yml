@@ -1,0 +1,40 @@
+name: Sync Main With Upstream
+
+on:
+  schedule:
+    # 每天 UTC 01:00（北京时间 09:00）自动运行一次
+    - cron: '0 1 * * *'
+  workflow_dispatch: # 允许在网页上随时手动点一下运行
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Sync upstream master to fork main
+        env:
+          UPSTREAM_REPO: https://github.com/zjeweler/PyJWTInspector.git
+          UPSTREAM_BRANCH: main
+          TARGET_BRANCH: sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream "$UPSTREAM_REPO"
+          git fetch upstream "$UPSTREAM_BRANCH"
+
+          # 确保本地存在 TARGET_BRANCH（若仓库里还没有 main 分支则从当前 HEAD 创建）
+          git show-ref --verify --quiet "refs/heads/$TARGET_BRANCH" || git checkout -b "$TARGET_BRANCH"
+          git checkout "$TARGET_BRANCH"
+
+          # 用源仓库的 master 强制对齐你的 main
+          git reset --hard "upstream/$UPSTREAM_BRANCH"
+          git push --force origin "$TARGET_BRANCH"https://github.com/zjeweler/PyJWTInspector.git
